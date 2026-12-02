@@ -1,4 +1,4 @@
-//	Copyright (c) Miloš Rackov 2025
+//	Copyright (c) Miloš Rackov 2026
 //	Distributed under the Boost Software License, Version 1.0.
 //	(See accompanying file LICENSE or copy at
 //	https://www.boost.org/LICENSE_1_0.txt)
@@ -6,28 +6,26 @@
 package p2
 
 import (
-	"bufio"
-	"os"
 	"testing"
 )
 
 const testResult = "0"
 
 func TestP2(t *testing.T) {
-	file, err := os.Open("../testinput.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
+	// file, err := os.Open("../testinput.txt")
+	// if err != nil {
+	// 	panic(err)
+	// }
+	// defer file.Close()
 
-	var testInput []string
+	// var testInput []string
 
-	scanner := bufio.NewScanner(file)
-	scanner.Split(bufio.ScanLines)
-	for scanner.Scan() {
-		l := scanner.Text()
-		testInput = append(testInput, l)
-	}
+	// scanner := bufio.NewScanner(file)
+	// scanner.Split(bufio.ScanLines)
+	// for scanner.Scan() {
+	// 	l := scanner.Text()
+	// 	testInput = append(testInput, l)
+	// }
 	type args struct {
 		input string
 	}
@@ -36,11 +34,29 @@ func TestP2(t *testing.T) {
 		args args
 		want string
 	}{
-		{name: "Test with sample input",
+		{name: "Test robot 1",
 			args: args{
-				input: "",
+				input: "rybryb",
 			},
-			want: testResult,
+			want: "32",
+		},
+		{name: "Test robot 2",
+			args: args{
+				input: "vrvbvg",
+			},
+			want: "33",
+		},
+		{name: "Test robot 3",
+			args: args{
+				input: "groovyyoyo",
+			},
+			want: "55",
+		},
+		{name: "Test robot 4",
+			args: args{
+				input: "roygbvroygbvroygbv",
+			},
+			want: "103",
 		},
 	}
 	for _, tt := range tests {
