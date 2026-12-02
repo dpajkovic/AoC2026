@@ -5,8 +5,30 @@
 
 package p2
 
-import "strconv"
+import (
+	"sort"
+	"strconv"
+)
 
 func P2(input []string) string {
-	return strconv.Itoa(0)
+	m := make(map[int]int)
+
+	for _, l := range input {
+		i, _ := strconv.Atoi(l)
+		m[i] = m[i] + 1
+	}
+
+	var sortId []int
+
+	for k := range m {
+		sortId = append(sortId, k)
+	}
+
+	sort.SliceStable(sortId, func(i, j int) bool {
+		return m[sortId[i]] < m[sortId[j]]
+	})
+
+	res := sortId[0] * sortId[1] * sortId[2]
+
+	return strconv.Itoa(res)
 }

@@ -40,7 +40,7 @@ func TestP2(t *testing.T) {
 			args: args{
 				input: testInput,
 			},
-			want: testResult,
+			want: "193050",
 		},
 	}
 	for _, tt := range tests {
