@@ -1,5 +1,9 @@
 name: Go tests
 
+# This repo only allows actions owned by dpajkovic, so no third-party actions
+# (checkout, setup-go) are used. The runner's preinstalled Go downloads the
+# toolchain named in each go.mod automatically (GOTOOLCHAIN=auto).
+
 on:
   push:
   pull_request:
@@ -14,8 +18,18 @@ jobs:
     outputs:
       days: ${{ steps.days.outputs.days }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - id: days
+        working-directory: ${{ github.workspace }}
         run: |
           days=$(find . -maxdepth 2 -path './d[0-9][0-9]/go.mod' | cut -d/ -f2 | sort | jq -R . | jq -sc .)
           echo "days=$days" >> "$GITHUB_OUTPUT"
@@ -28,13 +42,19 @@ jobs:
       fail-fast: false
       matrix:
         day: ${{ fromJSON(needs.discover.outputs.days) }}
-    defaults:
-      run:
-        working-directory: ${{ matrix.day }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: ${{ matrix.day }}/go.mod
-          cache: false
-      - run: go test ./... -v
+      - name: Checkout
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: go test
+        working-directory: ${{ matrix.day }}
+        run: |
+          go version
+          go test ./... -v
