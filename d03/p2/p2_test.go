@@ -13,20 +13,6 @@ import (
 const testResult = "0"
 
 func TestP2(t *testing.T) {
-	// file, err := os.Open("../testinput.txt")
-	// if err != nil {
-	// 	panic(err)
-	// }
-	// defer file.Close()
-
-	// var testInput []string
-
-	// scanner := bufio.NewScanner(file)
-	// scanner.Split(bufio.ScanLines)
-	// for scanner.Scan() {
-	// 	l := scanner.Text()
-	// 	testInput = append(testInput, l)
-	// }
 	type args struct {
 		input []string
 	}
@@ -49,26 +35,39 @@ func TestP2(t *testing.T) {
 		{name: "Test with sample input 2",
 			args: args{
 				input: strings.Split(
-					`.#..#
+					`.#...
+....#
 .....
-.....
-.#..#
-.....`, "\n"),
+#....
+...#.`, "\n"),
 			},
 			want: "1",
 		},
 		{name: "Test with sample input 3",
 			args: args{
 				input: strings.Split(
-					`#.###
-.##.#
-##.##
-.#.#.
-.##.#`, "\n"),
+					`..#..
+.....
+#...#
+.....
+..#..`, "\n"),
 			},
-			want: "5",
+			want: "1",
 		},
 		{name: "Test with sample input 4",
+			args: args{
+				input: strings.Split(
+					`....#..
+.......
+#......
+.......
+......#
+.......
+..#....`, "\n"),
+			},
+			want: "1",
+		},
+		{name: "Test with sample input 5",
 			args: args{
 				input: strings.Split(
 					`#..#..#
@@ -81,7 +80,7 @@ func TestP2(t *testing.T) {
 			},
 			want: "6",
 		},
-		{name: "Test with sample input 5",
+		{name: "Test with sample input 6",
 			args: args{
 				input: strings.Split(
 					`..#....
@@ -94,7 +93,18 @@ func TestP2(t *testing.T) {
 			},
 			want: "6",
 		},
-		{name: "Test with sample input 6",
+		{name: "Test with sample input 7",
+			args: args{
+				input: strings.Split(
+					`#.###
+.##.#
+##.##
+.#.#.
+.##.#`, "\n"),
+			},
+			want: "5",
+		},
+		{name: "Test with sample input 8",
 			args: args{
 				input: strings.Split(
 					`#######
