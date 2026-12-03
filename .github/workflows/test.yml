@@ -1,0 +1,40 @@
+name: Go tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    name: Find day directories
+    runs-on: ubuntu-latest
+    outputs:
+      days: ${{ steps.days.outputs.days }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: days
+        run: |
+          days=$(find . -maxdepth 2 -path './d[0-9][0-9]/go.mod' | cut -d/ -f2 | sort | jq -R . | jq -sc .)
+          echo "days=$days" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: test ${{ matrix.day }}
+    needs: discover
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        day: ${{ fromJSON(needs.discover.outputs.days) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.day }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ matrix.day }}/go.mod
+          cache: false
+      - run: go test ./... -v
