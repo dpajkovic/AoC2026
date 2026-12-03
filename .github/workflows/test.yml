@@ -14,7 +14,7 @@ jobs:
     outputs:
       days: ${{ steps.days.outputs.days }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: days
         run: |
           days=$(find . -maxdepth 2 -path './d[0-9][0-9]/go.mod' | cut -d/ -f2 | sort | jq -R . | jq -sc .)
@@ -32,8 +32,8 @@ jobs:
       run:
         working-directory: ${{ matrix.day }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: ${{ matrix.day }}/go.mod
           cache-dependency-path: ${{ matrix.day }}/go.mod
