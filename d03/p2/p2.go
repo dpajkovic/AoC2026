@@ -8,5 +8,29 @@ package p2
 import "strconv"
 
 func P2(input []string) string {
-	return strconv.Itoa(0)
+	isTree := func(r, c int) bool {
+		return r >= 0 && r < len(input) && c >= 0 && c < len(input[r]) && input[r][c] == '#'
+	}
+	count := 0
+	for i, l := range input {
+		for j, c := range l {
+			if c != '#' {
+				continue
+			}
+			for k, m := range input {
+				for n := range m {
+					if (k == i && n == j) || m[n] != '#' {
+						continue
+					}
+					// Edge (i,j) -> (k,n); rotate it 90° to find the other two corners.
+					dr, dc := k-i, n-j
+					if isTree(k-dc, n+dr) && isTree(i-dc, j+dr) {
+						count++
+					}
+				}
+			}
+		}
+	}
+	// Each square is found once per directed edge (4 times).
+	return strconv.Itoa(count / 4)
 }
