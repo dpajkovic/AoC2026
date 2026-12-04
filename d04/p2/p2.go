@@ -8,5 +8,30 @@ package p2
 import "strconv"
 
 func P2(input []string) string {
-	return strconv.Itoa(0)
+	line := ""
+	for _, l := range input {
+		line += l
+	}
+
+	period := len(line)
+	for p := 1; p < len(line); p++ {
+		slot := make([]byte, p)
+		ok := true
+		for i := 0; i < len(line) && ok; i++ {
+			c := line[i]
+			if c == '?' {
+				continue
+			}
+			if slot[i%p] == 0 {
+				slot[i%p] = c
+			} else if slot[i%p] != c {
+				ok = false
+			}
+		}
+		if ok {
+			period = p
+			break
+		}
+	}
+	return strconv.Itoa(period)
 }

@@ -14,7 +14,7 @@ import (
 const testResult = "0"
 
 func TestP2(t *testing.T) {
-	file, err := os.Open("../testinput.txt")
+	file, err := os.Open("../testinput2.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -40,7 +40,7 @@ func TestP2(t *testing.T) {
 			args: args{
 				input: testInput,
 			},
-			want: testResult,
+			want: "16",
 		},
 	}
 	for _, tt := range tests {

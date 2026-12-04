@@ -14,7 +14,7 @@ import (
 const testResult = "0"
 
 func TestP1(t *testing.T) {
-	file, err := os.Open("../testinput.txt")
+	file, err := os.Open("../testinput1.txt")
 	if err != nil {
 		panic(err)
 	}
