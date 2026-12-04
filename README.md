@@ -1,6 +1,6 @@
 # Advent of Code 2026 - Go Solutions
 
-[![Go tests](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml/badge.svg)](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml) ![day](https://img.shields.io/badge/day%20📅-03-blue) ![stars](https://img.shields.io/badge/stars%20⭐-06-yellow) ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/dpajkovic/AoC2026?filename=%2Fd01%2Fgo.mod&logo=go) ![GitHub License](https://img.shields.io/github/license/dpajkovic/AoC2026)
+[![Go tests](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml/badge.svg)](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml) ![day](https://img.shields.io/badge/day%20📅-04-blue) ![stars](https://img.shields.io/badge/stars%20⭐-07-yellow) ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/dpajkovic/AoC2026?filename=%2Fd01%2Fgo.mod&logo=go) ![GitHub License](https://img.shields.io/github/license/dpajkovic/AoC2026)
 
 This repository contains my solutions for [Advent of Code 2026](https://adventofcode.com/2026) implemented in Go.
 
@@ -25,7 +25,7 @@ Each day (`dXX`) is organized as a separate module containing:
 - [x] Day 01 - Dusty Shed
 - [x] Day 02 - Fulminating Farmland
 - [x] Day 03 - Foggy Forest
-- [ ] Day 04 - 
+- [ ] Day 04 - Perilous Pier
 - [ ] Day 05 - 
 - [ ] Day 06 - 
 - [ ] Day 07 - 
