@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-const testResult = "0"
+const testResult = "193050"
 
 func TestP2(t *testing.T) {
 	file, err := os.Open("../testinput.txt")
@@ -40,7 +40,7 @@ func TestP2(t *testing.T) {
 			args: args{
 				input: testInput,
 			},
-			want: "193050",
+			want: testResult,
 		},
 	}
 	for _, tt := range tests {

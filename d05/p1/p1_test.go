@@ -9,23 +9,10 @@ import (
 	"testing"
 )
 
-const testResult = "0"
+const testResult = "4268"
+const testInput = "[9] [*9] [/2] [1->9] [oct] [bksp]"
 
 func TestP1(t *testing.T) {
-	// file, err := os.Open("../testinput.txt")
-	// if err != nil {
-	// 	panic(err)
-	// }
-	// defer file.Close()
-
-	// var testInput []string
-
-	// scanner := bufio.NewScanner(file)
-	// scanner.Split(bufio.ScanLines)
-	// for scanner.Scan() {
-	// 	l := scanner.Text()
-	// 	testInput = append(testInput, l)
-	// }
 	type args struct {
 		input string
 	}
@@ -36,9 +23,9 @@ func TestP1(t *testing.T) {
 	}{
 		{name: "Test with sample input",
 			args: args{
-				input: "[9] [*9] [/2] [1->9] [oct] [bksp]",
+				input: testInput,
 			},
-			want: "4268",
+			want: testResult,
 		},
 	}
 	for _, tt := range tests {

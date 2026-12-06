@@ -9,23 +9,9 @@ import (
 	"testing"
 )
 
-const testResult = "0"
+// const testResult = "0"
 
 func TestP2(t *testing.T) {
-	// file, err := os.Open("../testinput.txt")
-	// if err != nil {
-	// 	panic(err)
-	// }
-	// defer file.Close()
-
-	// var testInput []string
-
-	// scanner := bufio.NewScanner(file)
-	// scanner.Split(bufio.ScanLines)
-	// for scanner.Scan() {
-	// 	l := scanner.Text()
-	// 	testInput = append(testInput, l)
-	// }
 	type args struct {
 		input string
 	}

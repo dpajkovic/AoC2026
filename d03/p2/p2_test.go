@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-const testResult = "0"
+// const testResult = "0"
 
 func TestP2(t *testing.T) {
 	type args struct {
