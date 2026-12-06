@@ -7,11 +7,12 @@ package p2
 
 import (
 	"bufio"
+	"image"
 	"os"
 	"testing"
 )
 
-const testResult = "0"
+const testResult = "12,22"
 
 func TestP2(t *testing.T) {
 	file, err := os.Open("../testinput.txt")
@@ -45,8 +46,10 @@ func TestP2(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := P2(tt.args.input); got != tt.want {
-				t.Errorf("P2() = %v, want %v", got, tt.want)
+			// The sample uses smaller anchors than the real puzzle and asks for light 7.
+			sampleAnchors := [3]image.Point{image.Pt(11, 20), image.Pt(10, 22), image.Pt(12, 20)}
+			if got := solve(tt.args.input, sampleAnchors, 7); got != tt.want {
+				t.Errorf("solve() = %v, want %v", got, tt.want)
 			}
 		})
 	}
