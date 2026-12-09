@@ -1,6 +1,6 @@
 # Advent of Code 2026 - Go Solutions
 
-[![Go tests](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml/badge.svg)](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml) ![day](https://img.shields.io/badge/day%20📅-09-blue) ![stars](https://img.shields.io/badge/stars%20⭐-17-yellow) ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/dpajkovic/AoC2026?filename=%2Fd01%2Fgo.mod&logo=go) ![GitHub License](https://img.shields.io/github/license/dpajkovic/AoC2026)
+[![Go tests](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml/badge.svg)](https://github.com/dpajkovic/AoC2026/actions/workflows/test.yml) ![day](https://img.shields.io/badge/day%20📅-09-blue) ![stars](https://img.shields.io/badge/stars%20⭐-18-yellow) ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/dpajkovic/AoC2026?filename=%2Fd01%2Fgo.mod&logo=go) ![GitHub License](https://img.shields.io/github/license/dpajkovic/AoC2026)
 
 This repository contains my solutions for [Advent of Code 2026](https://adventofcode.com/2026) implemented in Go.
 
@@ -30,7 +30,7 @@ Each day (`dXX`) is organized as a separate module containing:
 - [x] Day 06 - Obscured Airfield
 - [x] Day 07 - Lava Flows
 - [x] Day 08 - Word Pass
-- [ ] Day 09 - Peaceful Parlor
+- [x] Day 09 - Peaceful Parlor
 - [ ] Day 10 - 
 - [ ] Day 11 - 
 - [ ] Day 12 - 

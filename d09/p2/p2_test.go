@@ -6,46 +6,39 @@
 package p2
 
 import (
-	"bufio"
-	"os"
+	"strings"
 	"testing"
 )
 
-const testResult = "0"
-
 func TestP2(t *testing.T) {
-	file, err := os.Open("../testinput.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
-
-	var testInput []string
-
-	scanner := bufio.NewScanner(file)
-	scanner.Split(bufio.ScanLines)
-	for scanner.Scan() {
-		l := scanner.Text()
-		testInput = append(testInput, l)
-	}
-	type args struct {
-		input []string
-	}
 	tests := []struct {
-		name string
-		args args
-		want string
+		name  string
+		input string
+		want  string
 	}{
-		{name: "Test with sample input",
-			args: args{
-				input: testInput,
-			},
-			want: testResult,
-		},
+		{name: "Test with first sample", input: `...#..
+......
+F...F.
+L..7..
+......
+...#..`, want: "662985"},
+		{name: "Test with tiny mainboard", input: `F-7
+|#|
+L-J`, want: "50104"},
+		{name: "Test with larger sample", input: `..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........`, want: "2663193"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := P2(tt.args.input); got != tt.want {
+			if got := P2(strings.Split(tt.input, "\n")); got != tt.want {
 				t.Errorf("P2() = %v, want %v", got, tt.want)
 			}
 		})
