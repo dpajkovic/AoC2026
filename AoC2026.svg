@@ -102,7 +102,7 @@
   <rect class="tree-box-file" x="170" y="460" width="100" height="30"/>
   <text class="tree-text" x="178" y="479">p2_test.go</text>
   <rect class="tree-box-file" x="70" y="500" width="217" height="30"/>
-  <text class="tree-text" x="78" y="519">cookiecutter-AoC2025.zip</text>
+  <text class="tree-text" x="78" y="519">cookiecutter-AoC2026.zip</text>
   <line class="comment-line" x1="287" y1="515" x2="312" y2="515"/>
   <text class="comment-text" x="317" y="519">cookiecutter template</text>
   <rect class="tree-box-file" x="70" y="540" width="91" height="30"/>
