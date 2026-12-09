@@ -5,9 +5,13 @@
 
 package p1
 
-import "strconv"
+import (
+	"image"
+	"image/color"
+	"strconv"
+)
 
-// Directions: up, right, down, left.
+// Directions: up, right, down, left. The bit of direction d is 1<<d.
 const (
 	up = 1 << iota
 	right
@@ -15,10 +19,7 @@ const (
 	left
 )
 
-var (
-	dr = [4]int{-1, 0, 1, 0}
-	dc = [4]int{0, 1, 0, -1}
-)
+var dirs = [4]image.Point{{0, -1}, {1, 0}, {0, 1}, {-1, 0}}
 
 // Shape characters with their connection mask and base print time.
 var shapes = []struct {
@@ -35,53 +36,49 @@ var shapes = []struct {
 }
 
 func P1(input []string) string {
-	h := len(input)
-	if h == 0 {
+	if len(input) == 0 {
 		return "0"
 	}
-	w := len(input[0])
+	bounds := image.Rect(0, 0, len(input[0]), len(input))
 
-	// cand[r][c] is a bitset of shape indices still possible for the tile.
+	// cand holds, per tile, a bitset of shape indices still possible.
+	// Obstructions are 0, and so is everything outside the bounds, because
+	// GrayAt returns the zero value there.
 	const all = 1<<6 - 1
-	cand := make([][]int, h)
-	for r := range cand {
-		cand[r] = make([]int, w)
-		for c := range w {
-			switch ch := input[r][c]; ch {
-			case '#':
-				cand[r][c] = 0
-			case '.':
-				cand[r][c] = all
-			default:
-				for i, s := range shapes {
-					if s.ch == ch {
-						cand[r][c] = 1 << i
-					}
+	cand := image.NewGray(bounds)
+	for p := range points(bounds) {
+		switch ch := input[p.Y][p.X]; ch {
+		case '#':
+		case '.':
+			cand.SetGray(p.X, p.Y, color.Gray{all})
+		default:
+			for i, s := range shapes {
+				if s.ch == ch {
+					cand.SetGray(p.X, p.Y, color.Gray{1 << i})
 				}
 			}
 		}
 	}
 
-	// canConnect: some candidate at (r,c) has an opening in direction d.
-	// canNot: some candidate at (r,c) lacks an opening in direction d.
-	// Out of bounds and obstructions behave as a tile with no openings.
-	canConnect := func(r, c, d int) bool {
-		if r < 0 || r >= h || c < 0 || c >= w {
-			return false
-		}
+	// canConnect: some candidate at p has an opening in direction d.
+	// canNot: some candidate at p lacks an opening in direction d.
+	// Obstructions and out of bounds act as a tile with no openings.
+	canConnect := func(p image.Point, d int) bool {
+		c := cand.GrayAt(p.X, p.Y).Y
 		for i, s := range shapes {
-			if cand[r][c]&(1<<i) != 0 && s.mask&(1<<d) != 0 {
+			if c&(1<<i) != 0 && s.mask&(1<<d) != 0 {
 				return true
 			}
 		}
 		return false
 	}
-	canNot := func(r, c, d int) bool {
-		if r < 0 || r >= h || c < 0 || c >= w || cand[r][c] == 0 {
+	canNot := func(p image.Point, d int) bool {
+		c := cand.GrayAt(p.X, p.Y).Y
+		if c == 0 {
 			return true
 		}
 		for i, s := range shapes {
-			if cand[r][c]&(1<<i) != 0 && s.mask&(1<<d) == 0 {
+			if c&(1<<i) != 0 && s.mask&(1<<d) == 0 {
 				return true
 			}
 		}
@@ -91,40 +88,51 @@ func P1(input []string) string {
 	// Propagate constraints until nothing changes.
 	for changed := true; changed; {
 		changed = false
-		for r := range h {
-			for c := range w {
-				for i, s := range shapes {
-					if cand[r][c]&(1<<i) == 0 {
-						continue
+		for p := range points(bounds) {
+			c := cand.GrayAt(p.X, p.Y).Y
+			for i, s := range shapes {
+				if c&(1<<i) == 0 {
+					continue
+				}
+				ok := true
+				for d := 0; d < 4 && ok; d++ {
+					n, back := p.Add(dirs[d]), (d+2)%4
+					if s.mask&(1<<d) != 0 {
+						ok = canConnect(n, back)
+					} else {
+						ok = canNot(n, back)
 					}
-					ok := true
-					for d := 0; d < 4 && ok; d++ {
-						nr, nc := r+dr[d], c+dc[d]
-						back := (d + 2) % 4
-						if s.mask&(1<<d) != 0 {
-							ok = canConnect(nr, nc, back)
-						} else {
-							ok = canNot(nr, nc, back)
-						}
-					}
-					if !ok {
-						cand[r][c] &^= 1 << i
-						changed = true
-					}
+				}
+				if !ok {
+					c &^= 1 << i
+					cand.SetGray(p.X, p.Y, color.Gray{c})
+					changed = true
 				}
 			}
 		}
 	}
 
 	total := 0
-	for r := range h {
-		for c := range w {
-			for i, s := range shapes {
-				if cand[r][c] == 1<<i {
-					total += s.cost * (1 + r + 1000*c)
-				}
+	for p := range points(bounds) {
+		c := cand.GrayAt(p.X, p.Y).Y
+		for i, s := range shapes {
+			if c == 1<<i {
+				total += s.cost * (1 + p.Y + 1000*p.X)
 			}
 		}
 	}
 	return strconv.Itoa(total)
+}
+
+// points iterates over every point in r, row by row.
+func points(r image.Rectangle) func(yield func(image.Point) bool) {
+	return func(yield func(image.Point) bool) {
+		for y := r.Min.Y; y < r.Max.Y; y++ {
+			for x := r.Min.X; x < r.Max.X; x++ {
+				if !yield(image.Pt(x, y)) {
+					return
+				}
+			}
+		}
+	}
 }
