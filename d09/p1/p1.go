@@ -46,7 +46,7 @@ func P1(input []string) string {
 	cand := make([][]int, h)
 	for r := range cand {
 		cand[r] = make([]int, w)
-		for c := 0; c < w; c++ {
+		for c := range w {
 			switch ch := input[r][c]; ch {
 			case '#':
 				cand[r][c] = 0
@@ -91,8 +91,8 @@ func P1(input []string) string {
 	// Propagate constraints until nothing changes.
 	for changed := true; changed; {
 		changed = false
-		for r := 0; r < h; r++ {
-			for c := 0; c < w; c++ {
+		for r := range h {
+			for c := range w {
 				for i, s := range shapes {
 					if cand[r][c]&(1<<i) == 0 {
 						continue
@@ -117,8 +117,8 @@ func P1(input []string) string {
 	}
 
 	total := 0
-	for r := 0; r < h; r++ {
-		for c := 0; c < w; c++ {
+	for r := range h {
+		for c := range w {
 			for i, s := range shapes {
 				if cand[r][c] == 1<<i {
 					total += s.cost * (1 + r + 1000*c)

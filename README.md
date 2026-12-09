@@ -30,7 +30,7 @@ Each day (`dXX`) is organized as a separate module containing:
 - [x] Day 06 - Obscured Airfield
 - [x] Day 07 - Lava Flows
 - [x] Day 08 - Word Pass
-- [ ] Day 09 - 
+- [ ] Day 09 - Peaceful Parlor
 - [ ] Day 10 - 
 - [ ] Day 11 - 
 - [ ] Day 12 - 
