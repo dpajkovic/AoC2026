@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-const testResult = "0"
+const testResult = "11424"
 
 func TestP2(t *testing.T) {
 	file, err := os.Open("../testinput.txt")
