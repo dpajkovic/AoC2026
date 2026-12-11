@@ -12,7 +12,7 @@ import (
 
 func P1(input []string) string {
 	acc := 2026
-	reIf := regexp.MustCompile(`if acc ([<|>]) (-?\d+)`)
+	reIf := regexp.MustCompile(`if acc ([<>]) (-?\d+)`)
 	reAdd := regexp.MustCompile(`acc = acc \+ (-?\d+)`)
 	reSub := regexp.MustCompile(`acc = (-?\d+) - acc`)
 	for _, instr := range input {
